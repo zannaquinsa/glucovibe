@@ -1,0 +1,6 @@
+tahap,jumlah_observasi,dikeluarkan_kumulatif
+Data mentah BRFSS 2021-2024,1774818,0
+Setelah eksklusi jawaban tidak tahu/menolak/kosong pada status diabetes,1770728,4090
+Setelah eksklusi prediabetes/borderline (DIABETE4 = 4),1728556,46262
+Setelah eksklusi diabetes gestasional (DIABETE4 = 2),1714264,60554
+Setelah eksklusi missing pada variabel prediktor (dataset final),1216444,558374

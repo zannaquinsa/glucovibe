@@ -1,0 +1,11 @@
+peringkat,variabel,kolom_model,mean_abs_shap
+1,Kelompok usia,_AGEG5YR,0.74858284
+2,Kesehatan umum,GENHLTH,0.61295086
+3,BMI,_BMI5,0.43895844
+4,Jenis kelamin,SEXVAR,0.14332213
+5,Status pekerjaan,EMPLOY1,0.12543099
+6,Pendapatan,INCOME3,0.111406155
+7,Aktivitas fisik,_TOTINDA,0.08318873
+8,Pendidikan,EDUCA,0.052393623
+9,Status merokok,_SMOKER3,0.0395901
+10,Hari kesehatan fisik buruk,PHYSHLTH,0.03500833

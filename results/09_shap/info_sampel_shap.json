@@ -1,0 +1,15 @@
+{
+  "n_sampel": 10000,
+  "n_positif": 1419,
+  "ambang_probabilitas": 0.6283713579177856,
+  "indeks_contoh": {
+    "true_positive": 1929,
+    "false_negative": 684,
+    "true_negative": 0
+  },
+  "skor_log_odds_contoh": {
+    "true_positive": 2.761415481567383,
+    "false_negative": -3.4756438732147217,
+    "true_negative": -2.103611707687378
+  }
+}

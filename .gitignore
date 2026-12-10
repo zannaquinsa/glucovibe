@@ -1,0 +1,10 @@
+data/raw/*.XPT
+web/node_modules/
+web/.next/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.venv/
+venv/
+*.pyc
+.env

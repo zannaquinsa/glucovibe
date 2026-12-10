@@ -1,0 +1,8 @@
+{
+  "ambang_probabilitas": 0.6283713579177856,
+  "ambang_log_odds": 0.5252362442696936,
+  "aturan": "F1-score maksimum pada prediksi out-of-fold 5-fold CV data latih",
+  "precision_oof": 0.3505749213998297,
+  "recall_oof": 0.6290454568496673,
+  "f1_oof": 0.45023065360493447
+}

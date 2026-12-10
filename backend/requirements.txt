@@ -1,0 +1,10 @@
+# Versi dikunci sama dengan saat model dilatih agar berkas .joblib terbaca dengan benar.
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
+joblib==1.5.3
+pandas==3.0.6
+numpy==2.4.6
+xgboost==3.2.0
+shap==0.51.0
+scikit-learn==1.9.1
