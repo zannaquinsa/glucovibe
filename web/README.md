@@ -1,65 +1,31 @@
-# GlucoVibe — Web (localhost)
+# GlucoVibe
 
-Aplikasi web untuk identifikasi awal status diabetes dari karakteristik
-non-laboratorium. Frontend ini memakai backend FastAPI yang sudah ada di
-folder `../backend` (model XGBoost + SHAP). Data penilaian **tidak disimpan**.
+Antarmuka GlucoVibe menggunakan Next.js. Formulir pada halaman `/cek-risiko` mengirim data ke `/api/predict`. Next.js meneruskan permintaan tersebut ke layanan FastAPI untuk memperoleh hasil klasifikasi dan nilai SHAP.
 
-## Menjalankan
+## Menjalankan aplikasi di komputer lokal
 
-Butuh dua proses: backend dan web.
-
-### 1. Backend (port 8000)
+Buka dua terminal di direktori `GlucoVibe-Ujian`. Jalankan FastAPI di terminal pertama.
 
 ```bash
-cd ../backend
+cd backend
+python3 -m pip install -r requirements-dev.txt
 python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Cek: <http://127.0.0.1:8000/health>
+Status layanan dapat diperiksa di <http://127.0.0.1:8000/health>. Untuk menjalankan pengujian dari direktori `backend`, gunakan `python3 -m pytest -q`.
 
-### 2. Web (port 3001)
+Jalankan Next.js di terminal kedua.
 
 ```bash
 cd web
 npm install
-npm run dev        # mode pengembangan
-# atau
-npm run build && npm run start
+npm run dev
 ```
 
-Buka <http://localhost:3001>.
+Buka <http://localhost:3001>. Secara bawaan, Next.js mengakses FastAPI di `http://127.0.0.1:8000`. Jika layanan menggunakan alamat lain, atur `API_URL` saat menjalankan Next.js, misalnya `API_URL=http://127.0.0.1:9000 npm run dev`.
 
-Aplikasi memanggil `/api/predict` di server Next, lalu diteruskan ke
-`API_URL` (default `http://127.0.0.1:8000`). Jika backend berjalan di
-alamat lain:
+## Pengolahan isian formulir
 
-```bash
-API_URL=http://127.0.0.1:9000 npm run dev
-```
+[Pemetaan fitur](../backend/app/services/feature_mapping.py) mengubah isian formulir menjadi sepuluh prediktor. Pilihan mata uang hanya mengubah tampilan pendapatan. Model tetap menggunakan kategori pendapatan BRFSS dalam dolar AS.
 
-## Halaman
-
-| Route | Isi |
-|---|---|
-| `/` | Beranda: tagline, dua CTA, cara kerja, disclaimer |
-| `/cek-risiko` | Form 3 langkah + widget BMI + validasi + kurs pendapatan |
-| `/hasil` | Banner kategori, 4 kartu, grafik SHAP, skala ambang, rekomendasi draf |
-| `/tindak-lanjut` | Pengingat `.ics`, cari fasilitas, info pemeriksaan, tips |
-| `/tentang-model` | Sumber data, kinerja, cara membaca, keterbatasan, FAQ |
-| `/pengaturan` | Bahasa (ID/EN), mata uang (IDR/USD/CNY), tema |
-
-Alur: Beranda → Cek risiko → Hasil → Tindak lanjut.
-
-## Catatan
-
-- **Tidak ada data kesehatan yang disimpan.** Hasil hanya di memori React;
-  muat ulang halaman akan menghapusnya. Pengaturan (bahasa, mata uang, tema)
-  disimpan di `localStorage`.
-- **Mata uang hanya untuk tampilan.** Model tetap memakai kategori USD BRFSS.
-  Kurs ilustratif: 1 USD = Rp 16.300 = CNY 7,12.
-- **Tanpa persentase risiko.** Model dilatih dengan `scale_pos_weight` sehingga
-  probabilitas belum terkalibrasi; yang ditampilkan adalah kategori terhadap
-  ambang 0,628371.
-- Web lama di `../frontend` tidak diubah dan tetap bisa dijalankan di port 3000.
-- Sebelum deployment, periksa kembali `API_URL`, CORS backend, dan versi
-  dependensi.
+Halaman `/hasil` menampilkan kategori berdasarkan ambang 0,628371 dan kontribusi prediktor terhadap skor model. Hasil tersimpan sementara di memori aplikasi dan hilang saat halaman dimuat ulang. Pengaturan bahasa, mata uang, dan tema disimpan di `localStorage`.

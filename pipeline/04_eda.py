@@ -1,7 +1,6 @@
 """Tahap 04 - Eksplorasi data (Subbab 4.1).
 
-EDA memakai SELURUH dataset final (bukan hanya data latih), sesuai arahan dosen
-pembimbing. Semua proporsi adalah proporsi sampel tanpa bobot survei BRFSS.
+Analisis deskriptif mencakup seluruh sampel akhir. Proporsi dihitung tanpa bobot survei BRFSS.
 
 Masukan : data/processed/02_dataset_final.parquet
 Keluaran: results/04_eda/tabel_4_1_karakteristik_responden.csv

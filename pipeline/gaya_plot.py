@@ -1,6 +1,6 @@
 """Gaya visual seragam untuk seluruh gambar Bab 4.
 
-- Palet biru profesional (satu keluarga warna) dengan aksen merah redup hanya
+- Palet biru dengan aksen merah redup hanya
   untuk penanda khusus (ambang terpilih, kontribusi SHAP positif).
 - Tanpa judul di dalam gambar karena judul sudah ada pada caption naskah.
 - Desimal ditulis dengan koma (format Indonesia).
