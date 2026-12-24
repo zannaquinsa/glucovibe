@@ -2,8 +2,6 @@
 
 Penelitian ini menggunakan XGBoost untuk mengklasifikasikan status diabetes berdasarkan sepuluh prediktor nonlaboratorium. Status diabetes ditentukan dari jawaban responden atas pertanyaan apakah mereka pernah didiagnosis diabetes (`DIABETE4`). Kontribusi tiap prediktor terhadap hasil klasifikasi dianalisis dengan SHAP.
 
-[Daftar tabel dan gambar beserta kode pengolahannya](MULAI-DI-SINI.md)
-
 ## Pengolahan data
 
 Keempat berkas [BRFSS](data/raw/README.md) memuat 1.774.818 observasi. Tahap 01 menyeragamkan kode jawaban dan satuan pengukuran. Pada tahap 02, jawaban “ya” diberi label 1 dan “tidak” diberi label 0. Riwayat diabetes gestasional, pradiabetes, jawaban yang tidak pasti, dan data yang tidak lengkap dikeluarkan dari analisis.
