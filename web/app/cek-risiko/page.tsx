@@ -70,10 +70,10 @@ export default function CheckRiskPage() {
     const next: Errors = {};
 
     if (target >= 0) {
-      if (!Number.isFinite(form.umur) || form.umur < 18 || form.umur > 120) {
+      if (!Number.isInteger(form.umur) || form.umur < 18 || form.umur > 120) {
         next.umur = t(
-          "Umur harus antara 18 dan 120 tahun.",
-          "Age must be between 18 and 120."
+          "Umur harus berupa bilangan bulat antara 18 dan 120 tahun.",
+          "Age must be a whole number between 18 and 120."
         );
       }
       if (
@@ -106,13 +106,13 @@ export default function CheckRiskPage() {
 
     if (target >= 1) {
       if (
-        !Number.isFinite(form.hari_kesehatan_fisik_tidak_baik) ||
+        !Number.isInteger(form.hari_kesehatan_fisik_tidak_baik) ||
         form.hari_kesehatan_fisik_tidak_baik < 0 ||
         form.hari_kesehatan_fisik_tidak_baik > 30
       ) {
         next.hari_kesehatan_fisik_tidak_baik = t(
-          "Jumlah hari harus antara 0 dan 30.",
-          "Number of days must be between 0 and 30."
+          "Jumlah hari harus berupa bilangan bulat antara 0 dan 30.",
+          "Number of days must be a whole number between 0 and 30."
         );
       }
     }
@@ -209,8 +209,8 @@ export default function CheckRiskPage() {
                   <input
                     type="range"
                     min={18}
-                    max={100}
-                    value={Number.isFinite(form.umur) ? Math.min(form.umur, 100) : 18}
+                    max={120}
+                    value={Number.isFinite(form.umur) ? form.umur : 18}
                     onChange={(event) => update("umur", Number(event.target.value))}
                     aria-label={t("Geser umur", "Age slider")}
                   />

@@ -46,8 +46,8 @@ export default function AboutModelPage() {
     {
       q: t("Apa arti SHAP di halaman hasil?", "What does SHAP mean on the result page?"),
       a: t(
-        "SHAP menunjukkan kontribusi tiap variabel terhadap skor model dalam satuan log-odds. Nilai positif menaikkan skor, nilai negatif menurunkannya. Ini asosiasi dalam model, bukan hubungan sebab-akibat.",
-        "SHAP shows each variable's contribution to the model score in log-odds. Positive values raise the score; negative values lower it. This is an association inside the model, not causation."
+        "SHAP menunjukkan kontribusi tiap variabel terhadap skor model dalam satuan log-odds. Nilai positif menaikkan skor, nilai negatif menurunkannya. Ini asosiasi dalam model, bukan hubungan sebab-akibat. Misalnya, status merokok aktif dapat memperoleh kontribusi negatif; hal ini tidak berarti merokok menurunkan risiko diabetes.",
+        "SHAP shows each variable's contribution to the model score in log-odds. Positive values raise the score; negative values lower it. This is an association inside the model, not causation. For example, current smoking can receive a negative contribution; this does not mean smoking lowers diabetes risk."
       ),
     },
     {
@@ -168,6 +168,12 @@ export default function AboutModelPage() {
               {t(
                 "Target berasal dari laporan responden, bukan pemeriksaan laboratorium.",
                 "The target is self-reported, not laboratory-confirmed."
+              )}
+            </li>
+            <li>
+              {t(
+                "Model dilatih untuk mengenali responden yang sudah melaporkan diagnosis diabetes. Kemampuannya menemukan diabetes yang belum terdiagnosis belum diuji.",
+                "The model was trained to recognize respondents who already reported a diabetes diagnosis. Its ability to find undiagnosed diabetes has not been tested."
               )}
             </li>
             <li>

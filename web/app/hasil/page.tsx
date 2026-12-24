@@ -15,7 +15,7 @@ import { ShapChart } from "@/components/ShapChart";
 import { ThresholdScale } from "@/components/ThresholdScale";
 import { useAssessment } from "@/lib/assessment";
 import { bmiBand, bmiText, computeBmi } from "@/lib/bmi";
-import { APP_NAME, MODEL, THRESHOLD_LOG_ODDS } from "@/lib/config";
+import { APP_NAME, MODEL } from "@/lib/config";
 import { featureLabel } from "@/lib/featureLabels";
 import { fmt } from "@/lib/format";
 import {
@@ -30,9 +30,9 @@ import {
 } from "@/lib/options";
 import {
   DRAFT_BADGE,
-  MODIFIABLE,
-  MUTABLE_FEATURES,
+  MODIFIABLE_LABEL,
   RECOMMENDATIONS,
+  modifiableAdvice,
   text,
 } from "@/lib/rekomendasi";
 import { useSettings, useT } from "@/lib/settings";
@@ -86,11 +86,13 @@ export default function ResultPage() {
     (item) => item.contribution < 0
   ).length;
 
-  const modifiable = sorted.filter(
-    (item) =>
-      (MUTABLE_FEATURES as readonly string[]).includes(item.feature) &&
-      item.contribution > 0
-  );
+  // Ambang log-odds dihitung dari ambang yang dikirim backend agar selalu sama dengan dasar kategori.
+  const thresholdLogOdds = Math.log(result.threshold / (1 - result.threshold));
+
+  // Saran ditentukan oleh jawaban pengguna, bukan oleh tanda kontribusi SHAP.
+  const modifiable = lastRequest
+    ? modifiableAdvice(lastRequest, result.shap_contributions)
+    : [];
 
   const recommendation = above
     ? RECOMMENDATIONS.above
@@ -134,7 +136,7 @@ export default function ResultPage() {
   function handlePdf() {
     const previous = document.title;
     const stamp = new Date().toISOString().slice(0, 10);
-    document.title = `${APP_NAME}-hasil-skrining-${stamp}`;
+    document.title = `${APP_NAME}-hasil-${stamp}`;
     const restore = () => {
       document.title = previous;
       window.removeEventListener("afterprint", restore);
@@ -224,7 +226,7 @@ export default function ResultPage() {
         </div>
         <div className="metric">
           <div className="metric-label">{t("Ambang (log-odds)", "Threshold (log-odds)")}</div>
-          <div className="metric-value">{fmt(THRESHOLD_LOG_ODDS, 2, lang)}</div>
+          <div className="metric-value">{fmt(thresholdLogOdds, 2, lang)}</div>
           <div className="hint">
             {t("setara skor probabilitas", "equals probability score")} {fmt(result.threshold, 4, lang)}
           </div>
@@ -256,9 +258,9 @@ export default function ResultPage() {
         <div className="stack">
           <article className="card">
             <h3 className="section-title">{t("Posisi terhadap ambang", "Position vs threshold")}</h3>
-            <ThresholdScale value={total} threshold={THRESHOLD_LOG_ODDS} />
+            <ThresholdScale value={total} threshold={thresholdLogOdds} />
             <div className="row" style={{ marginTop: 12 }}>
-              <span className="badge badge-ok">
+              <span className="badge">
                 {raising} {t("faktor menaikkan", "raising factors")}
               </span>
               <span className="badge">
@@ -293,25 +295,32 @@ export default function ResultPage() {
         {modifiable.length === 0 ? (
           <p className="muted">
             {t(
-              "Tidak ada faktor yang dapat diubah dan menaikkan skor pada model ini.",
-              "No modifiable factor raises the score for this case."
+              "Berdasarkan jawaban Anda, tidak ada faktor BMI, aktivitas fisik, atau merokok yang perlu diubah.",
+              "Based on your answers, there is no BMI, physical activity, or smoking factor to change."
             )}
           </p>
         ) : (
           <ul className="list">
             {modifiable.map((item) => (
               <li key={item.feature}>
-                <strong>{MODIFIABLE[item.feature]?.label[lang] ?? item.label}</strong>{" "}
-                (+{fmt(item.contribution, 2, lang)}):{" "}
-                {MODIFIABLE[item.feature]?.advice[lang]}
+                <strong>{text(MODIFIABLE_LABEL[item.feature], lang)}</strong>:{" "}
+                {text(item.advice, lang)}
+                {item.contribution !== null ? (
+                  <span className="hint">
+                    {" "}
+                    ({t("kontribusi SHAP", "SHAP contribution")}{" "}
+                    {item.contribution >= 0 ? "+" : "−"}
+                    {fmt(Math.abs(item.contribution), 2, lang)})
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
         )}
         <p className="hint" style={{ marginTop: 12 }}>
           {t(
-            "Hanya menampilkan faktor yang dapat dimodifikasi dan menaikkan skor model.",
-            "Only modifiable factors that raise the model score are shown."
+            "Saran ditentukan dari jawaban Anda dan anjuran kesehatan umum, bukan dari arah kontribusi SHAP. Kontribusi SHAP menunjukkan pengaruh variabel terhadap skor model, bukan hubungan sebab-akibat.",
+            "Advice is based on your answers and general health guidance, not on the direction of the SHAP contribution. SHAP shows how a variable moves the model score, not cause and effect."
           )}
         </p>
       </section>
@@ -339,7 +348,7 @@ export default function ResultPage() {
         </p>
         <p style={{ marginBottom: 6 }}>
           <strong>{t("Ambang operasional", "Operating threshold")}:</strong>{" "}
-          {fmt(THRESHOLD_LOG_ODDS, 2, lang)} {t("log-odds", "log-odds")} (
+          {fmt(thresholdLogOdds, 2, lang)} {t("log-odds", "log-odds")} (
           {t("setara skor probabilitas", "equals probability score")} {fmt(result.threshold, 4, lang)})
         </p>
         <p style={{ marginBottom: 6 }}>
@@ -377,8 +386,8 @@ export default function ResultPage() {
         <p style={{ marginTop: 12 }}>
           <strong>{t("Catatan untuk konsultasi", "Note for your consultation")}:</strong>{" "}
           {t(
-            "Hasil ini adalah skrining awal dari jawaban kuesioner, bukan hasil laboratorium. Tenaga kesehatan dapat menentukan perlu tidaknya pemeriksaan gula darah puasa, HbA1c, atau tes toleransi glukosa oral.",
-            "This is an initial screening from questionnaire answers, not a laboratory result. A health worker can decide whether a fasting glucose, HbA1c, or oral glucose tolerance test is needed."
+            "Hasil ini adalah identifikasi awal dari jawaban kuesioner, bukan hasil laboratorium. Tenaga kesehatan dapat menentukan perlu tidaknya pemeriksaan gula darah puasa, HbA1c, atau tes toleransi glukosa oral.",
+            "This is an initial identification from questionnaire answers, not a laboratory result. A health worker can decide whether a fasting glucose, HbA1c, or oral glucose tolerance test is needed."
           )}
         </p>
         <p style={{ marginTop: 12, fontSize: 12 }}>

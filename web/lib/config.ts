@@ -20,10 +20,6 @@ export const MODEL = {
   years: "2021–2024",
 };
 
-export const THRESHOLD_LOG_ODDS = Math.log(
-  MODEL.threshold / (1 - MODEL.threshold)
-);
-
 export const LINKS = {
   facilities:
     "https://www.google.com/maps/search/rumah+sakit+atau+klinik+terdekat",

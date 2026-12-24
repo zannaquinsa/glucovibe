@@ -33,8 +33,8 @@ export default function FollowUpPage() {
 
   const reminderTitle = t("Pengingat pemeriksaan diabetes", "Diabetes check-up reminder");
   const reminderText = t(
-    `Pengingat dari ${APP_NAME}. Hasil skrining bukan diagnosis; konsultasikan dengan tenaga kesehatan.`,
-    `Reminder from ${APP_NAME}. Screening results are not a diagnosis; consult a health worker.`
+    `Pengingat dari ${APP_NAME}. Hasil identifikasi awal bukan diagnosis; konsultasikan dengan tenaga kesehatan.`,
+    `Reminder from ${APP_NAME}. Initial identification results are not a diagnosis; consult a health worker.`
   );
 
   function handleDownload() {
