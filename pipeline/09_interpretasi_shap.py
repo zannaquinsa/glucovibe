@@ -47,6 +47,8 @@ def strip_plus_signs(fig) -> None:
 
 def dependence_plot(shap_values, X, feature, label, filename) -> None:
     names = [FEATURE_NAME_ID[c] for c in X.columns]
+    # Tetapkan ulang urutan penggambaran titik untuk setiap grafik.
+    np.random.seed(RANDOM_STATE)
     shap.dependence_plot(list(X.columns).index(feature), shap_values.values, X, feature_names=names, show=False,
                          cmap=gp.CMAP_NILAI)
     fig = plt.gcf()
@@ -136,6 +138,16 @@ def main() -> None:
     shap_values = shap.TreeExplainer(model)(X)
     labels = [FEATURE_NAME_ID[c] for c in X.columns]
 
+    # Ringkasan pendukung Gambar 4.11–4.14 tanpa menyimpan baris responden.
+    contributions = pd.DataFrame(shap_values.values, index=X.index, columns=X.columns)
+    contributions.agg(["min", "max", "std"]).T.to_csv(SHAP_DIR / "sebaran_shap.csv")
+    for col in ["_AGEG5YR", "GENHLTH", "_BMI5"]:
+        group = X[col]
+        if col == "_BMI5":
+            group = pd.cut(group, [0, 22, 25, 27, 28, 29, 30, 31, 32, 35, 40, 45, 50, np.inf], right=False)
+        stats = contributions[col].groupby(group, observed=True).agg(["size", "min", "median", "max"])
+        stats.to_csv(SHAP_DIR / f"ringkasan_{col.lstrip('_')}.csv")
+
     # Tabel 4.6 - peringkat kontribusi global
     ranking = (pd.DataFrame({"variabel": labels, "kolom_model": X.columns,
                              "mean_abs_shap": np.abs(shap_values.values).mean(axis=0)})
@@ -158,6 +170,8 @@ def main() -> None:
     plt.close()
 
     plt.figure(figsize=(8, 5))
+    # Tetapkan ulang urutan penggambaran titik untuk setiap grafik.
+    np.random.seed(RANDOM_STATE)
     shap.plots.beeswarm(display, max_display=10, show=False, color=gp.CMAP_NILAI)
     plt.xlabel("SHAP (log-odds)")
     cbar_ax = plt.gcf().axes[-1]                       # skala warna: label dalam bahasa Indonesia

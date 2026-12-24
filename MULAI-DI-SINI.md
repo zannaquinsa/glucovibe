@@ -12,7 +12,7 @@ Nomor tabel dan gambar mengikuti nama berkas di direktori `results/`. Urutan bar
 | [Gambar 4.3 – distribusi BMI](results/04_eda/gambar_4_3_distribusi_bmi.png) | [04_eda](pipeline/04_eda.py) |
 | [Gambar 4.4 – proporsi kesehatan umum](results/04_eda/gambar_4_4_proporsi_kesehatan_umum.png) | [04_eda](pipeline/04_eda.py) |
 | [Gambar 4.5 – proporsi pendapatan](results/04_eda/gambar_4_5_proporsi_pendapatan.png) | [04_eda](pipeline/04_eda.py) |
-| [Tabel 4.1 – karakteristik responden](results/04_eda/tabel_4_1_karakteristik_responden.csv) | [04_eda](pipeline/04_eda.py) |
+| [Tabel 4.1 – proporsi diabetes dalam setiap kategori](results/04_eda/tabel_4_1_proporsi_per_kategori.csv) | [04_eda](pipeline/04_eda.py) |
 | [Tabel 4.2 – titik operasi setara](results/model/tabel_4_2_titik_operasi_setara.csv) | [05_model_baseline](pipeline/05_model_baseline.py) |
 | [Hasil pencarian hiperparameter](results/model/hasil_randomized_search.csv) | [06_tuning_hyperparameter](pipeline/06_tuning_hyperparameter.py) |
 | [Gambar 4.9 – metrik vs ambang cv](results/model/gambar_4_9_metrik_vs_ambang_cv.png) | [07_penentuan_ambang](pipeline/07_penentuan_ambang.py) |
@@ -29,3 +29,10 @@ Nomor tabel dan gambar mengikuti nama berkas di direktori `results/`. Urutan bar
 | [Gambar 4.15 – waterfall true positive](results/09_shap/gambar_4_15_waterfall_true_positive.png) | [09_interpretasi_shap](pipeline/09_interpretasi_shap.py) |
 | [Gambar 4.16 – waterfall false negative](results/09_shap/gambar_4_16_waterfall_false_negative.png) | [09_interpretasi_shap](pipeline/09_interpretasi_shap.py) |
 | [Tabel 4.6 – peringkat rata-rata nilai absolut SHAP](results/09_shap/tabel_4_6_peringkat_mean_abs_shap.csv) | [09_interpretasi_shap](pipeline/09_interpretasi_shap.py) |
+| [Tabel pendukung, statistik per kelas](results/04_eda/tabel_4_1_karakteristik_responden.csv) | [04_eda](pipeline/04_eda.py) |
+| [Sebaran dan ringkasan SHAP per kelompok](results/09_shap/) | [09_interpretasi_shap](pipeline/09_interpretasi_shap.py) |
+| [Analisis pendukung Bab IV dan bootstrap](results/10_tambahan/analisis_bab_4.txt) | [10_analisis_tambahan](pipeline/10_analisis_tambahan.py) |
+| [IK bootstrap metrik akhir, rata-rata skor, kestabilan ambang, SHAP merokok](results/10_tambahan/tahap_11_pendukung.json) | [11_interval_kepercayaan](pipeline/11_interval_kepercayaan.py) |
+| [Uji saran faktor yang bisa diubah](backend/tests/test_saran_faktor.py) | [web/lib/rekomendasi.ts](web/lib/rekomendasi.ts) |
+| [Pemetaan fitur formulir](backend/app/services/feature_mapping.py) | [Skema API](backend/app/schemas/inputs.py) |
+| [Validasi dan uji paritas](backend/tests/test_backend.py) | [Layanan prediksi](backend/app/services/model_service.py) |

@@ -4,7 +4,7 @@
 2. Validasi masukan (HTTP 422 untuk umur < 18 dan BMI tidak wajar).
 3. Paritas: 1.000 baris data uji diubah menjadi isian formulir, dikirim ke POST /predict,
    lalu skor SHAP (nilai dasar + kontribusi) dibandingkan dengan skor log-odds model
-   langsung pada baris aslinya. Hasilnya harus identik dan kategorinya sama.
+   langsung pada baris aslinya. Selisih absolut margin harus di bawah 0,0001 dan kategori harus sama.
 
 Jalankan dari folder backend:  python -m pytest -q
 """
@@ -69,6 +69,12 @@ def test_invalid_input_returns_422(client, override):
     assert client.post("/predict", json={**VALID, **override}).status_code == 422
 
 
+@pytest.mark.parametrize("height,weight,status", [(150,180,422), (200,35,422), (200,48,200), (150,157.5,200)])
+def test_bmi_limits(client, height, weight, status):
+    payload = {**VALID, "tinggi_cm": height, "berat_kg": weight}
+    assert client.post("/predict", json=payload).status_code == status
+
+
 def test_health(client):
     body = client.get("/health").json()
     assert body["status"] == "ok" and body["model_loaded"]
@@ -76,8 +82,9 @@ def test_health(client):
 
 def test_parity_with_test_data(client):
     test = pd.read_parquet(TEST_PARQUET)
-    # Baris dengan BMI yang dapat diwakili oleh batas formulir (BMI 12-70, berat <= 250 kg).
-    ok = test["_BMI5"].between(12, 70) & (test["_BMI5"] * (HEIGHT_CM / 100) ** 2 <= 250)
+    # Baris dengan BMI yang dapat diwakili oleh batas formulir (BMI 12-70, berat 30–250 kg).
+    weight = test["_BMI5"] * (HEIGHT_CM / 100) ** 2
+    ok = test["_BMI5"].between(12, 70) & weight.between(30, 250)
     sample = test[ok].sample(1000, random_state=42)
 
     from config import prepare_features
@@ -108,5 +115,8 @@ def test_parity_with_test_data(client):
         expected_category = "di atas ambang" if 1 / (1 + np.exp(-margin)) >= service.threshold else "di bawah ambang"
         mismatches += body["category"] != expected_category
 
+    print(f"Paritas n={len(sample)} | selisih maksimum={max(diffs):.10g} | kategori berbeda={mismatches}")
+    assert sample["SEXVAR"].nunique() == 2
+    assert sample["EMPLOY1"].nunique() == 8
     assert max(diffs) < 1e-4, max(diffs)
     assert mismatches == 0

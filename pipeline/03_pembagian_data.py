@@ -6,7 +6,7 @@ Keluaran: data/processed/03_data_latih.parquet, data/processed/03_data_uji.parqu
           results/02_dataset/tabel_4_3_distribusi_kelas_per_fold_cv.csv
 
 Hanya 10 prediktor dan target yang disimpan; kolom year dan DIABETE4 tidak ikut
-sehingga tidak dapat masuk ke model. Data uji tidak dipakai sampai tahap evaluasi.
+sehingga tidak dapat masuk ke model. Data uji digunakan untuk evaluasi model awal dan akhir, tanpa pemilihan hiperparameter.
 """
 
 from __future__ import annotations

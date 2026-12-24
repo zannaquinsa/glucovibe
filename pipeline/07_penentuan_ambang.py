@@ -79,7 +79,8 @@ def main() -> None:
     }
     THRESHOLD_JSON.write_text(json.dumps(info, indent=2))
 
-    gambar_4_9(curve, tau)
+    # Gunakan presisi pembacaan CSV yang sama saat merender ulang grafik arsip.
+    gambar_4_9(pd.read_csv(MODEL_DIR / "kurva_ambang_cv.csv"), tau)
 
     # Model dan ambang yang dipakai website.
     shutil.copy2(TUNED_MODEL, BACKEND_MODEL_DIR / TUNED_MODEL.name)

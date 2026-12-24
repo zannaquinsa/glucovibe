@@ -4,6 +4,7 @@ Analisis deskriptif mencakup seluruh sampel akhir. Proporsi dihitung tanpa bobot
 
 Masukan : data/processed/02_dataset_final.parquet
 Keluaran: results/04_eda/tabel_4_1_karakteristik_responden.csv
+          results/04_eda/tabel_4_1_proporsi_per_kategori.csv
           results/04_eda/gambar_4_1_distribusi_kelas.png
           results/04_eda/gambar_4_2_proporsi_usia.png
           results/04_eda/gambar_4_3_distribusi_bmi.png
@@ -74,6 +75,15 @@ def main() -> None:
     df = pd.read_parquet(FINAL_PARQUET)
     df["kelas"] = df[TARGET].map(CLASS_LABELS)
 
+    # Tabel 4.1 memakai jumlah responden tiap kategori sebagai penyebut.
+    rows = []
+    for col in CATEGORICAL:
+        for code, group in df.groupby(col, sort=True):
+            positive = int(group[TARGET].sum())
+            rows.append({"variabel": col, "kode": int(code),
+                         "kategori": CATEGORY_LABELS[col][int(code)], "jumlah": len(group),
+                         "diabetes": positive, "proporsi_diabetes_persen": round(100 * positive / len(group), 2)})
+    pd.DataFrame(rows).to_csv(EDA_DIR / "tabel_4_1_proporsi_per_kategori.csv", index=False)
     characteristics_table(df).to_csv(EDA_DIR / "tabel_4_1_karakteristik_responden.csv", index=False)
 
     # Gambar 4.1 - distribusi kelas

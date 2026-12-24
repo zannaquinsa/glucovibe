@@ -8,7 +8,7 @@ Keluaran: results/model/xgboost_baseline.joblib, results/model/xgboost_weighted.
 Kedua model memakai hyperparameter bawaan XGBoost. Model kedua memakai
 scale_pos_weight = jumlah kelas 0 / jumlah kelas 1 pada DATA LATIH saja.
 Tabel 4.2 membandingkan keduanya pada jumlah prediksi positif yang sama untuk
-menunjukkan bahwa pembobotan terutama menggeser ambang, bukan menambah daya pisah.
+membandingkan titik operasi secara deskriptif. Tahap 10 menghitung selisih AUC.
 """
 
 from __future__ import annotations

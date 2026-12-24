@@ -1,0 +1,57 @@
+{
+  "interval_kepercayaan_bootstrap": {
+    "roc_auc": {
+      "nilai": 0.8131281722587432,
+      "ik95": [
+        0.8107903509398335,
+        0.8152839100782321
+      ]
+    },
+    "pr_auc": {
+      "nilai": 0.40046252153019163,
+      "ik95": [
+        0.3951213256636749,
+        0.4058004604610456
+      ]
+    },
+    "f1": {
+      "nilai": 0.4502205025794641,
+      "ik95": [
+        0.4463762029714649,
+        0.45416513369108436
+      ]
+    }
+  },
+  "skor_sigmoid": {
+    "rata_rata_uji": 0.39143261313438416,
+    "proporsi_positif_uji": 0.1418970853593874
+  },
+  "kestabilan_ambang_oof": {
+    "f1_maks": 0.4502306536049344,
+    "ambang_min": 0.61256665,
+    "ambang_maks": 0.6573804,
+    "keterangan": "rentang kontinu ambang di sekitar tau* dengan F1 OOF >= maks - 0,001"
+  },
+  "shap_status_merokok": {
+    "1": {
+      "n": 913.0,
+      "rata_rata_shap": -0.12322670221328735,
+      "proporsi_positif": 0.05914567360350493
+    },
+    "2": {
+      "n": 348.0,
+      "rata_rata_shap": -0.1465468555688858,
+      "proporsi_positif": 0.005747126436781609
+    },
+    "3": {
+      "n": 2846.0,
+      "rata_rata_shap": -0.0009572963463142514,
+      "proporsi_positif": 0.5042164441321153
+    },
+    "4": {
+      "n": 5893.0,
+      "rata_rata_shap": 0.031901564449071884,
+      "proporsi_positif": 0.9572374003054471
+    }
+  }
+}
